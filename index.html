@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELORA MARKETPLACE · Admin VELORA MARKETPLACE · Upgrade 1 Staff Upgrade 2</title>
+<style>
+:root{
+  --nav:#172832;--gold:#b88958;--bg:#f5f7f7;--line:#e4e9eb;--muted:#65737b;
+  --success:#346b43;--error:#9b3029;--radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#18232b;font:15px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}
+.brand{font-weight:850;letter-spacing:2px;color:var(--nav);font-size:22px}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.field{display:grid;gap:5px;margin:10px 0}
+.field label{font-size:12px;font-weight:700;color:#52616a}
+input,select,textarea{font:inherit;padding:11px;border:1px solid #d8e0e3;border-radius:8px;width:100%}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--nav);color:#fff;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.55;cursor:not-allowed}
+.gold{background:var(--gold)}
+.secondary{background:#fff;color:var(--nav);border:1px solid var(--line)}
+.danger{background:#9b3029}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.pill{display:inline-block;border-radius:20px;padding:5px 10px;background:#f2e9df;color:#795a3d;font-size:12px;font-weight:700}
+.status{padding:9px 12px;border-radius:8px;background:#eef5ef;color:var(--success);margin:12px 0;white-space:pre-wrap}
+.error{background:#fff0ef;color:var(--error)}
+h1{font-size:25px;margin:8px 0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:12px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--muted);text-transform:uppercase}
+.store-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.store-nav button{margin:0}
+.store-hero{background:linear-gradient(120deg,#172832,#304955);color:#fff;border-radius:18px;padding:28px 22px;margin:18px 0}
+.store-hero p{color:#e1e8eb;max-width:560px}
+.store-tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.product-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff;display:flex;flex-direction:column}
+.product-art{height:140px;border-radius:9px;background:linear-gradient(145deg,#edf0ef,#dfe6e5);display:grid;place-items:center;color:#718087;font-size:12px;letter-spacing:2px;font-weight:800;overflow:hidden}
+.product-art img{width:100%;height:100%;object-fit:cover}
+.product-card h3{font-size:15px;margin:10px 0 2px}
+.product-price{font-size:18px;font-weight:800;color:var(--nav);margin:7px 0}
+.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;align-items:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+.modal img{width:100%;border-radius:10px;max-height:280px;object-fit:cover}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{margin:0}
+.tabs button.active{background:var(--gold)}
+.badge{font-size:11px;padding:3px 8px;border-radius:12px;background:#eef2f4;color:#445}
+.badge.pending{background:#fff4e0;color:#8a5a00}
+.badge.active,.badge.paid,.badge.confirmed{background:#e6f5ea;color:#1d6b35}
+.badge.rejected,.badge.cancelled{background:#fdeceb;color:#9b3029}
+.admin-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.admin-nav button{margin:0}.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.kpi strong{display:block;font-size:22px;color:var(--nav)}.kpi span{font-size:12px;color:var(--muted)}.admin-section{scroll-margin-top:12px}.admin-table-wrap{overflow:auto}.admin-table-wrap table{min-width:640px}.inline-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+@media(max-width:600px){
+  .wrap{padding:14px}
+  .store-tools{grid-template-columns:1fr}
+  .store-hero{padding:22px 17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">VELORA<small>MARKETPLACE · SOUTH AFRICA</small></div>
+    <p class="muted">Connected marketplace · ZAR · Commission 5%</p>
+  </header>
+
+  <!-- STOREFRONT -->
+  <section id="storefront">
+    <div class="store-nav">
+      <button class="gold" onclick="showStore()">Shop VELORA</button>
+      <button class="secondary" onclick="showAccount()">My account / Seller portal</button>
+      <button class="secondary" onclick="showCart()">Shopping bag (<span id="cartCount">0</span>)</button>
+    </div>
+
+    <div class="store-hero">
+      <div class="pill">SOUTH AFRICAN MARKETPLACE</div>
+      <h1 style="font-size:32px;margin-top:14px">Style starts here.</h1>
+      <p>Discover clothing, shoes and accessories from approved sellers on VELORA.</p>
+      <button class="gold" onclick="document.getElementById('storeProducts').scrollIntoView({behavior:'smooth'})">Explore products</button>
+    </div>
+
+    <div class="card">
+      <h2>Shop the marketplace</h2>
+      <p class="muted">Only approved, active products are shown.</p>
+      <div class="store-tools">
+        <input id="storeSearch" placeholder="Search products…" oninput="filterStoreProducts()">
+        <select id="storeCategory" onchange="filterStoreProducts()">
+          <option value="">All categories</option>
+          <option>Clothing</option>
+          <option>Shoes</option>
+          <option>Accessories</option>
+        </select>
+      </div>
+      <div id="storeStatus" class="status">Loading VELORA products…</div>
+      <div id="storeProducts" class="product-grid"></div>
+    </div>
+
+    <!-- CART + CHECKOUT -->
+    <div id="cartPanel" class="card hidden">
+      <h2>Your shopping bag</h2>
+      <div id="cartItems"></div>
+      <p><b>Subtotal: <span id="cartSubtotal">R0.00</span></b></p>
+      <button class="gold" onclick="showCheckout()">Proceed to checkout</button>
+      <button class="secondary" onclick="showStore()">Continue shopping</button>
+
+      <div id="checkoutPanel" class="card hidden" style="margin-top:18px">
+        <h2>Delivery and payment details</h2>
+        <p class="muted">Complete these details to prepare your order. No payment is taken on this page. Orders are created as <b>pending</b>.</p>
+        <div class="grid">
+          <div class="field"><label>Full name</label><input id="checkoutName" autocomplete="name" placeholder="Your full name"></div>
+          <div class="field"><label>Phone number</label><input id="checkoutPhone" autocomplete="tel" placeholder="e.g. 071 234 5678"></div>
+          <div class="field"><label>Email address</label><input id="checkoutEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label>Suburb</label><input id="checkoutSuburb" placeholder="Your suburb"></div>
+        </div>
+        <div class="field"><label>Street address and delivery instructions</label>
+          <textarea id="checkoutAddress" rows="3" placeholder="House/flat number, street name, area and any delivery instructions"></textarea>
+        </div>
+        <div class="field"><label>Payment method</label>
+          <select id="checkoutPayment">
+            <option value="eft">EFT bank transfer (instructions provided after order)</option>
+            <option value="card" disabled>Debit / credit card (coming after gateway integration)</option>
+          </select>
+        </div>
+        <div id="checkoutMsg" class="status hidden"></div>
+        <button class="gold" onclick="prepareCheckout()">Review order details</button>
+        <button id="placeOrderBtn" class="gold hidden" onclick="submitMarketplaceOrder()">Place order (payment pending)</button>
+        <button class="secondary" onclick="hideCheckout()">Back to shopping bag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT / DASHBOARD -->
+  <div id="accountArea" class="hidden">
+    <div id="auth" class="card">
+      <h1>Welcome to VELORA</h1>
+      <p class="muted">Sign in or create a customer account. Seller and supplier access requires administrator approval.</p>
+      <div class="grid">
+        <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+        <div class="field"><label>Full name (for new accounts)</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div>
+        <div class="field"><label>Phone (optional)</label><input id="phone" autocomplete="tel" placeholder="+27"></div>
+      </div>
+      <button onclick="signIn()">Sign in</button>
+      <button class="gold" onclick="signUp()">Create customer account</button>
+      <div id="authMsg" class="status hidden"></div>
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <h1>Marketplace dashboard</h1>
+            <p id="identity" class="muted"></p>
+          </div>
+          <div style="text-align:right">
+            <span id="roleBadge" class="pill"></span><br>
+            <button class="secondary" onclick="signOut()">Sign out</button>
+            <button class="secondary" onclick="showStore()">Back to shop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>My profile</h2>
+        <div id="profileInfo" class="muted">Loading profile…</div>
+      </div>
+
+      <!-- Customer orders -->
+      <div class="card" id="customerOrdersCard">
+        <h2>My orders</h2>
+        <div id="customerOrders">Loading…</div>
+      </div>
+
+      <!-- Apply seller/supplier -->
+      <div class="card">
+        <h2>Apply to become a seller or supplier</h2>
+        <p class="muted">Applications are reviewed by VELORA administrators.</p>
+        <div class="grid">
+          <div class="field"><label>Application type</label>
+            <select id="appType"><option value="seller">Seller</option><option value="supplier">Supplier</option></select>
+          </div>
+          <div class="field"><label>Business name</label><input id="businessName" placeholder="Trading / registered name"></div>
+          <div class="field"><label>Business phone</label><input id="businessPhone" placeholder="+27"></div>
+          <div class="field"><label>Product category</label>
+            <select id="category">
+              <option>Clothing</option><option>Shoes</option><option>Accessories</option>
+              <option>Clothing, shoes and accessories</option>
+            </select>
+          </div>
+        </div>
+        <button class="gold" onclick="applyBusiness()">Submit application</button>
+        <div id="applicationMsg" class="status hidden"></div>
+        <div id="myApplications"></div>
+      </div>
+
+      <!-- ADMIN CONTROL CENTRE -->
+      <section id="adminControlCentre" class="hidden">
+        <div class="card admin-section" id="adminOverviewSection">
+          <h2>VELORA · Administrator overview</h2>
+          <p class="muted">Live marketplace snapshot from the connected database. Refresh to retrieve the latest figures.</p>
+          <div class="admin-nav">
+            <button class="gold" onclick="adminGo('adminOverviewSection')">Overview</button>
+            <button class="secondary" onclick="adminGo('adminManagementSection')">Management</button>
+            <button class="secondary" onclick="adminGo('adminStaffSection')">Staff & access</button>
+            <button class="secondary" onclick="adminGo('adminFinanceSection')">Finance</button>
+            <button class="secondary" onclick="adminRefreshAll()">Refresh data</button>
+          </div>
+          <div id="adminOverviewMsg" class="status hidden"></div>
+          <div class="grid" id="adminKpis">
+            <div class="kpi"><strong>—</strong><span>Total orders</span></div>
+            <div class="kpi"><strong>—</strong><span>Customers</span></div>
+            <div class="kpi"><strong>—</strong><span>Products</span></div>
+            <div class="kpi"><strong>—</strong><span>Active sellers</span></div>
+            <div class="kpi"><strong>—</strong><span>Order value</span></div>
+            <div class="kpi"><strong>—</strong><span>Pending orders</span></div>
+          </div>
+          <h3>Latest orders</h3><div id="adminRecentOrders">Loading…</div>
+        </div>
+
+        <div class="card admin-section" id="adminManagementSection">
+          <h2>Marketplace management</h2>
+          <p class="muted">Manage marketplace accounts, applications, catalogue and fulfilment from the sections below.</p>
+          <div class="grid" id="adminManagementSummary"></div>
+          <h3>Account directory</h3>
+          <div class="field"><label>Search accounts</label><input id="adminUserSearch" placeholder="Search name, email or role" oninput="filterAdminUsers()"></div>
+          <div id="adminUsers">Loading accounts…</div>
+        </div>
+
+        <div class="card admin-section" id="adminStaffSection">
+          <h2>Staff management & access</h2>
+          <p class="muted">Assign a staff role to an existing VELORA account. Staff never receive administrator privileges through this screen.</p>
+          <div class="inline-form">
+            <div class="field"><label>Account user ID</label><input id="staffUserId" placeholder="Paste the user's UUID"></div>
+            <div class="field"><label>Staff role</label><select id="staffRole"><option value="catalogue_manager">Catalogue manager</option><option value="order_manager">Order manager</option><option value="support_agent">Customer support</option><option value="finance_viewer">Finance viewer</option></select></div>
+            <div><button class="gold" onclick="saveStaffAccess()">Assign staff access</button></div>
+          </div>
+          <div id="adminStaffMsg" class="status hidden"></div>
+          <h3>Current staff</h3><div id="adminStaffList">Loading staff…</div>
+        </div>
+
+        <div class="card admin-section" id="adminFinanceSection">
+          <h2>Finance overview</h2>
+          <p class="muted">Marketplace sales and seller balances. Commission is configured at 5%; figures below are database-reported, not estimated.</p>
+          <div class="grid" id="adminFinanceKpis"></div>
+          <h3>Seller financial summary</h3><div id="adminFinanceTable">Loading finance…</div>
+          <h3>Payout requests</h3><div id="adminPayouts">Loading payout requests…</div>
+          <div id="adminFinanceMsg" class="status hidden"></div>
+        </div>
+      </section>
+
+      <!-- Admin: Applications -->
+      <div id="adminPanel" class="card hidden">
+        <h2>Administrator · Applications</h2>
+        <p class="muted">Review seller and supplier applications.</p>
+        <div id="adminApplicationsMsg" class="status hidden"></div>
+        <div id="adminApplications">Loading…</div>
+      </div>
+
+      <!-- Admin: Products -->
+      <div id="adminProductsPanel" class="card hidden">
+        <h2>Administrator · Product Management</h2>
+        <p class="muted">Approve products so they appear in the public marketplace.</p>
+        <div id="adminProductsMsg" class="status hidden"></div>
+        <div id="adminProducts">Loading products…</div>
+      </div>
+
+      <!-- Admin: Orders -->
+      <div id="adminOrdersPanel" class="card hidden">
+        <h2>Administrator · Orders</h2>
+        <p class="muted">All marketplace orders. Update payment or order status as needed.</p>
+        <div id="adminOrdersMsg" class="status hidden"></div>
+        <div id="adminOrders">Loading orders…</div>
+      </div>
+
+      <!-- STAFF WORKSPACE -->
+      <section id="staffPanel" class="card hidden">
+        <h2>VELORA staff workspace</h2>
+        <p id="staffWelcome" class="muted">Your assigned responsibilities and permitted tools appear here.</p>
+        <div id="staffWorkspaceContent"></div>
+      </section>
+
+      <!-- Seller catalogue -->
+      <div id="sellerPanel" class="card hidden">
+        <h2>Seller catalogue</h2>
+        <p class="muted">Submit products for review. They become public only after admin approval.</p>
+        <div class="grid">
+          <div class="field"><label>Product name</label><input id="productName"></div>
+          <div class="field"><label>Category</label>
+            <select id="productCategory"><option>Clothing</option><option>Shoes</option><option>Accessories</option></select>
+          </div>
+          <div class="field"><label>Price (R)</label><input id="productPrice" type="number" min="0.01" step="0.01"></div>
+          <div class="field"><label>Stock quantity</label><input id="productStock" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <div class="field"><label>Description</label><textarea id="productDesc" rows="2" placeholder="Short product description"></textarea></div>
+        <div class="field"><label>Image URL (optional)</label>
+          <input id="productImage" placeholder="https://… or upload later via Supabase Storage">
+          <p class="muted">Tip: create a public “product-images” bucket in Supabase Storage and paste the public URL here.</p>
+        </div>
+        <button class="gold" onclick="addProduct()">Submit product for review</button>
+        <div id="productMsg" class="status hidden"></div>
+        <div id="myProducts"></div>
+      </div>
+
+      <!-- Seller orders and finance -->
+      <div id="sellerOrdersPanel" class="card hidden">
+        <h2>Seller · Orders containing your products</h2>
+        <div id="sellerOrders">Loading…</div>
+      </div>
+      <div id="sellerFinancePanel" class="card hidden">
+        <h2>Seller · Earnings and payouts</h2>
+        <p class="muted">Your earnings are calculated after VELORA's 5% commission.</p>
+        <div id="sellerFinance">Loading financial summary…</div>
+        <div class="field"><label>Payout amount (R)</label><input id="payoutAmount" type="number" min="1" step="0.01" placeholder="Amount requested"></div>
+        <div class="field"><label>Payout reference</label><input id="payoutReference" maxlength="120" placeholder="Reference for administrator follow-up"></div>
+        <button class="gold" onclick="requestSellerPayout()">Request payout</button>
+        <div id="payoutMsg" class="status hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Marketplace commission</h2>
+        <p>VELORA commission: <b>5%</b> of item subtotal. Seller share: <b>95%</b>. Live payment collection and automated payouts are not activated in this version. Orders stay <b>pending</b> until you confirm payment offline or connect a gateway.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product detail modal -->
+<div id="productModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal">
+    <div id="productModalBody"></div>
+    <button class="secondary" onclick="closeProductModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://rokcdrclqeqtxjtglmui.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Thcju7iHeFpsnqVuMUAePQ_Dad3Kgg6';
+
+let db = null;
+let currentUser = null;
+let currentProfile = null;
+let storeProducts = [];
+let adminUserRows = [];
+let cart = [];
+
+function money(n){ return 'R' + Number(n||0).toFixed(2); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function msg(id, text, isError=false){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.textContent = text;
+  el.classList.remove('hidden','error');
+  if(isError) el.classList.add('error');
+}
+function badge(status){
+  const s = (status||'').toLowerCase();
+  return `<span class="badge ${s}">${esc(status)}</span>`;
+}
+
+/* Navigation */
+function showStore(){
+  document.getElementById('storefront').classList.remove('hidden');
+  document.getElementById('cartPanel').classList.add('hidden');
+  document.getElementById('accountArea').classList.add('hidden');
+}
+function showCart(){
+  document.getElementById('storefront').classList.remove('hidden');
+  document.getElementById('cartPanel').classList.remove('hidden');
+  document.getElementById('accountArea').classList.add('hidden');
+  renderCart();
+}
+function showAccount(){
+  document.getElementById('accountArea').classList.remove('hidden');
+  document.getElementById('cartPanel').classList.add('hidden');
+  document.getElementById('storefront').classList.add('hidden');
+}
+
+/* Store products */
+async function loadStoreProducts(){
+  const status = document.getElementById('storeStatus');
+  status.textContent = 'Loading VELORA products…';
+  status.classList.remove('error');
+  const { data, error } = await db.from('products')
+    .select('id,name,description,category,price_zar,stock_quantity,image_url,status,seller_id')
+    .eq('status','active')
+    .order('created_at',{ascending:false});
+  if(error){
+    status.textContent = 'Could not load products: ' + error.message;
+    status.classList.add('error');
+    return;
+  }
+  storeProducts = data || [];
+  status.textContent = storeProducts.length
+    ? storeProducts.length + ' approved product(s) available.'
+    : 'No approved products yet. Products appear after an administrator approves them.';
+  renderStoreProducts();
+}
+
+function filterStoreProducts(){
+  const q = document.getElementById('storeSearch').value.trim().toLowerCase();
+  const c = document.getElementById('storeCategory').value;
+  const rows = storeProducts.filter(p =>
+    (!c || p.category === c) &&
+    (!q || (p.name||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q))
+  );
+  renderStoreProducts(rows);
+}
+
+function renderStoreProducts(rows = storeProducts){
+  const el = document.getElementById('storeProducts');
+  if(!rows.length){
+    el.innerHTML = '<p class="muted">No active products match your search yet.</p>';
+    return;
+  }
+  el.innerHTML = rows.map(p => `
+    <article class="product-card">
+      <div class="product-art">${p.image_url ? `<img src="${esc(p.image_url)}" alt="" loading="lazy" onerror="this.parentElement.textContent='VELORA'">` : 'VELORA'}</div>
+      <div class="muted">${esc(p.category)}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="muted" style="flex:1">${esc((p.description||'').slice(0,80))}${(p.description||'').length>80?'…':''}</p>
+      <div class="product-price">${money(p.price_zar)}</div>
+      <div class="muted">Stock: ${p.stock_quantity ?? '—'}</div>
+      <button class="gold" onclick="addToCart('${esc(p.id)}')">Add to bag</button>
+      <button class="secondary" onclick="openProductModal('${esc(p.id)}')">View details</button>
+    </article>
+  `).join('');
+}
+
+function openProductModal(productId){
+  const p = storeProducts.find(x => String(x.id) === String(productId));
+  if(!p) return;
+  const body = document.getElementById('productModalBody');
+  body.innerHTML = `
+    ${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : '<div class="product-art" style="height:180px;margin-bottom:12px">VELORA</div>'}
+    <div class="muted">${esc(p.category)}</div>
+    <h2>${esc(p.name)}</h2>
+    <p>${esc(p.description || 'No description provided.')}</p>
+    <div class="product-price">${money(p.price_zar)}</div>
+    <p class="muted">In stock: ${p.stock_quantity ?? 0}</p>
+    <button class="gold" onclick="addToCart('${esc(p.id)}');closeProductModal()">Add to bag</button>
+  `;
+  document.getElementById('productModal').classList.remove('hidden');
+}
+function closeProductModal(){ document.getElementById('productModal').classList.add('hidden'); }
+
+/* Cart */
+function addToCart(productId){
+  const product = storeProducts.find(p => String(p.id) === String(productId));
+  if(!product){ alert('Product not found. Refresh and try again.'); return; }
+  if((product.stock_quantity ?? 0) < 1){ alert('This product is currently out of stock.'); return; }
+  const existing = cart.find(item => String(item.id) === String(productId));
+  if(existing){
+    if(existing.quantity >= (product.stock_quantity||0)){ alert('Cannot add more than available stock.'); return; }
+    existing.quantity += 1;
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+  updateCartCount();
+  renderCart();
+  const status = document.getElementById('storeStatus');
+  status.textContent = product.name + ' added to your shopping bag.';
+  status.classList.remove('error');
+}
+function updateCartCount(){
+  const count = cart.reduce((s,i) => s + i.quantity, 0);
+  const el = document.getElementById('cartCount');
+  if(el) el.textContent = String(count);
+}
+function changeCartQuantity(productId, delta){
+  const item = cart.find(p => String(p.id) === String(productId));
+  if(!item) return;
+  item.quantity += delta;
+  if(item.quantity <= 0) cart = cart.filter(p => String(p.id) !== String(productId));
+  updateCartCount();
+  renderCart();
+}
+function removeFromCart(productId){
+  cart = cart.filter(p => String(p.id) !== String(productId));
+  updateCartCount();
+  renderCart();
+}
+function renderCart(){
+  const el = document.getElementById('cartItems');
+  const subtotalEl = document.getElementById('cartSubtotal');
+  if(!el || !subtotalEl) return;
+  if(!cart.length){
+    el.innerHTML = '<p class="muted">Your shopping bag is empty.</p>';
+    subtotalEl.textContent = money(0);
+    updateCartCount();
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-row">
+      <div>
+        <b>${esc(item.name)}</b>
+        <div class="muted">${money(item.price_zar)} each</div>
+      </div>
+      <div style="text-align:right">
+        <div>${money(Number(item.price_zar) * item.quantity)}</div>
+        <button class="secondary" onclick="changeCartQuantity('${esc(item.id)}',-1)">−</button>
+        <b>${item.quantity}</b>
+        <button class="secondary" onclick="changeCartQuantity('${esc(item.id)}',1)">+</button>
+        <button class="secondary" onclick="removeFromCart('${esc(item.id)}')">Remove</button>
+      </div>
+    </div>
+  `).join('');
+  const subtotal = cart.reduce((s,i) => s + Number(i.price_zar||0) * i.quantity, 0);
+  subtotalEl.textContent = money(subtotal);
+  updateCartCount();
+}
+
+/* Checkout */
+function showCheckout(){
+  if(!cart.length){ alert('Your shopping bag is empty.'); return; }
+  document.getElementById('checkoutPanel').classList.remove('hidden');
+  document.getElementById('checkoutPanel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function hideCheckout(){ document.getElementById('checkoutPanel').classList.add('hidden'); }
+
+function prepareCheckout(){
+  const name = document.getElementById('checkoutName').value.trim();
+  const phone = document.getElementById('checkoutPhone').value.trim();
+  const email = document.getElementById('checkoutEmail').value.trim();
+  const suburb = document.getElementById('checkoutSuburb').value.trim();
+  const address = document.getElementById('checkoutAddress').value.trim();
+  const payment = document.getElementById('checkoutPayment').value;
+  if(!cart.length) return msg('checkoutMsg','Your shopping bag is empty.', true);
+  if(!name || !phone || !email || !suburb || !address)
+    return msg('checkoutMsg','Please complete name, phone, email, suburb and delivery address.', true);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return msg('checkoutMsg','Please enter a valid email address.', true);
+  const total = cart.reduce((s,i) => s + Number(i.price_zar||0)*i.quantity, 0);
+  const qty = cart.reduce((n,i) => n + i.quantity, 0);
+  msg('checkoutMsg',
+    `Please check your details.\nItems: ${qty}\nOrder total: ${money(total)}\nPayment choice: ${payment==='eft'?'EFT':'Card'}\n\nTap “Place order” only once. Payment will NOT be collected here. Order will be created as PENDING.`,
+    false
+  );
+  document.getElementById('placeOrderBtn').classList.remove('hidden');
+}
+
+async function submitMarketplaceOrder(){
+  const out = document.getElementById('checkoutMsg');
+  const btn = document.getElementById('placeOrderBtn');
+  if(!db) return msg('checkoutMsg','VELORA is not connected. Refresh and try again.', true);
+  if(!cart.length) return msg('checkoutMsg','Your shopping bag is empty.', true);
+
+  const { data: { user }, error: authError } = await db.auth.getUser();
+  if(authError || !user){
+    msg('checkoutMsg','Please sign in to your VELORA customer account before placing an order. Your bag is still saved on this page.', true);
+    showAccount();
+    return;
+  }
+
+  const name = document.getElementById('checkoutName').value.trim();
+  const phone = document.getElementById('checkoutPhone').value.trim();
+  const email = document.getElementById('checkoutEmail').value.trim();
+  const suburb = document.getElementById('checkoutSuburb').value.trim();
+  const address = document.getElementById('checkoutAddress').value.trim();
+  const payment = document.getElementById('checkoutPayment').value;
+  if(!name || !phone || !email || !suburb || !address)
+    return msg('checkoutMsg','Please complete all delivery and contact details.', true);
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting order… Please wait';
+  out.classList.remove('hidden','error');
+  out.textContent = 'Creating your pending order. Do not press the button again or close this page.';
+
+  try {
+    const items = cart.map(item => ({ product_id: item.id, quantity: item.quantity }));
+    const { data, error } = await db.rpc('create_marketplace_order', {
+      p_items: items,
+      p_customer_name: name,
+      p_customer_phone: phone,
+      p_customer_email: email,
+      p_delivery_suburb: suburb,
+      p_delivery_address: address,
+      p_delivery_instructions: '',
+      p_payment_method: payment
+    });
+    if(error) throw error;
+    if(!data || data.success !== true || !data.order_id)
+      throw new Error(data?.message || 'Order response could not be confirmed.');
+
+    const orderId = data.order_id;
+    const amount = money(data.total_amount);
+    cart = [];
+    updateCartCount();
+    renderCart();
+    out.classList.remove('error');
+    out.textContent =
+      `Order created successfully.\nOrder reference: ${orderId}\nTotal: ${amount}\nPayment status: PENDING\n\n` +
+      (payment === 'eft'
+        ? 'EFT instructions have not been configured yet. Wait for VELORA to send verified banking details before transferring money.'
+        : 'Card payment gateway is not connected yet. Do not enter card details on this page.') +
+      '\n\nYour shopping bag has been cleared. You can view this order under My orders after signing in.';
+    document.getElementById('placeOrderBtn').classList.add('hidden');
+    if(currentProfile) await loadCustomerOrders();
+  } catch(err) {
+    out.textContent = 'Order was not confirmed: ' + (err?.message || String(err)) +
+      '\nYour shopping bag was kept. Before trying again, check whether an order already exists in your account.';
+    out.classList.add('error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Place order (payment pending)';
+  }
+}
+
+/* Auth */
+async function signIn(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  if(!email || !password) return msg('authMsg','Enter your email and password.', true);
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if(error) return msg('authMsg', error.message, true);
+  await loadApp();
+}
+async function signUp(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const full_name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if(!email || password.length < 8 || !full_name)
+    return msg('authMsg','Enter email, full name and a password of at least 8 characters.', true);
+  const { data, error } = await db.auth.signUp({
+    email, password, options: { data: { full_name } }
+  });
+  if(error) return msg('authMsg', error.message, true);
+  if(data.session){
+    if(phone) await db.from('profiles').update({ phone }).eq('id', data.user.id);
+    await loadApp();
+  } else {
+    msg('authMsg','Account created. Check your email to confirm, then return and sign in.');
+  }
+}
+async function signOut(){
+  await db.auth.signOut();
+  currentUser = null;
+  currentProfile = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('auth').classList.remove('hidden');
+  showStore();
+}
+
+async function loadApp(){
+  showAccount();
+  const { data: { user }, error: authError } = await db.auth.getUser();
+  if(authError || !user){
+    document.getElementById('auth').classList.remove('hidden');
+    document.getElementById('app').classList.add('hidden');
+    return;
+  }
+  currentUser = user;
+  const { data: profile, error } = await db.from('profiles')
+    .select('id,full_name,phone,account_role,staff_role,created_at')
+    .eq('id', user.id).single();
+  if(error){
+    msg('authMsg','Signed in, but profile could not be loaded: ' + error.message, true);
+    return;
+  }
+  currentProfile = profile;
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('identity').textContent = (profile.full_name || user.email) + ' · ' + user.email;
+  document.getElementById('roleBadge').textContent = (profile.account_role || 'customer').toUpperCase();
+  document.getElementById('profileInfo').innerHTML =
+    `<b>${esc(profile.full_name)}</b><br>${esc(profile.phone || 'No phone saved')}<br>
+     <span class="muted">Account role: ${esc(profile.account_role)}</span>`;
+
+  const isAdmin = profile.account_role === 'admin';
+  const isSeller = profile.account_role === 'seller';
+  const isStaff = profile.account_role === 'staff';
+  document.getElementById('staffPanel').classList.toggle('hidden', !isStaff);
+
+  document.getElementById('adminControlCentre').classList.toggle('hidden', !isAdmin);
+  document.getElementById('adminPanel').classList.toggle('hidden', !isAdmin);
+  document.getElementById('adminProductsPanel').classList.toggle('hidden', !isAdmin);
+  document.getElementById('adminOrdersPanel').classList.toggle('hidden', !isAdmin);
+  document.getElementById('sellerPanel').classList.toggle('hidden', !isSeller);
+  document.getElementById('sellerOrdersPanel').classList.toggle('hidden', !isSeller);
+  document.getElementById('sellerFinancePanel').classList.toggle('hidden', !isSeller);
+
+  await loadMyApplications();
+  await loadCustomerOrders();
+  if(isAdmin){
+    await loadAdminOverview();
+    await loadAdminUsers();
+    await loadAdminStaff();
+    await loadAdminFinance();
+    await loadAdminApplications();
+    await loadAdminProducts();
+    await loadAdminOrders();
+  }
+  if(isStaff){ await loadStaffWorkspace(); }
+  if(isSeller){
+    await loadProducts();
+    await loadSellerOrders();
+    await loadSellerFinance();
+  }
+}
+
+/* Applications */
+async function applyBusiness(){
+  if(!currentUser) return;
+  const type = document.getElementById('appType').value;
+  const business_name = document.getElementById('businessName').value.trim();
+  const contact_phone = document.getElementById('businessPhone').value.trim();
+  const category = document.getElementById('category').value;
+  if(!business_name) return msg('applicationMsg','Enter your business name.', true);
+  const table = type === 'seller' ? 'seller_applications' : 'supplier_applications';
+  const { error } = await db.from(table).insert({
+    user_id: currentUser.id, business_name, categories: [category], contact_phone
+  });
+  if(error) return msg('applicationMsg', error.message, true);
+  msg('applicationMsg','Application submitted. It is pending administrator review.');
+  await loadMyApplications();
+}
+async function loadMyApplications(){
+  if(!currentUser) return;
+  const a = await db.from('seller_applications').select('business_name,status,created_at').eq('user_id', currentUser.id);
+  const b = await db.from('supplier_applications').select('business_name,status,created_at').eq('user_id', currentUser.id);
+  const rows = [
+    ...(a.data||[]).map(x => ({...x, type:'Seller'})),
+    ...(b.data||[]).map(x => ({...x, type:'Supplier'}))
+  ];
+  document.getElementById('myApplications').innerHTML = rows.length
+    ? `<h3>Your applications</h3><table><tr><th>Type</th><th>Business</th><th>Status</th></tr>
+       ${rows.map(x => `<tr><td>${x.type}</td><td>${esc(x.business_name)}</td><td>${badge(x.status)}</td></tr>`).join('')}</table>`
+    : '<p class="muted">No applications submitted yet.</p>';
+}
+
+/* Admin applications */
+async function loadAdminApplications(){
+  const [a,b] = await Promise.all([
+    db.from('seller_applications').select('id,business_name,status,contact_phone,created_at,user_id').order('created_at',{ascending:false}),
+    db.from('supplier_applications').select('id,business_name,status,contact_phone,created_at,user_id').order('created_at',{ascending:false})
+  ]);
+  if(a.error || b.error){
+    document.getElementById('adminApplications').textContent = (a.error||b.error).message;
+    return;
+  }
+  const rows = [
+    ...(a.data||[]).map(x => ({...x, type:'Seller'})),
+    ...(b.data||[]).map(x => ({...x, type:'Supplier'}))
+  ];
+  document.getElementById('adminApplications').innerHTML = rows.length
+    ? `<div style="overflow:auto"><table>
+        <tr><th>Type</th><th>Business</th><th>Phone</th><th>Status</th><th>Action</th></tr>
+        ${rows.map(x => `<tr>
+          <td>${x.type}</td>
+          <td>${esc(x.business_name)}</td>
+          <td>${esc(x.contact_phone)}</td>
+          <td>${badge(x.status)}</td>
+          <td>${x.type==='Seller' && x.status==='pending'
+            ? `<button class="gold" onclick="reviewSellerApplication('${esc(x.id)}','approved')">Approve</button>
+               <button class="secondary" onclick="reviewSellerApplication('${esc(x.id)}','rejected')">Reject</button>`
+            : (x.type==='Supplier' && x.status==='pending' ? `<button class="gold" onclick="reviewSupplierApplication('${esc(x.id)}','approved')">Approve</button><button class="secondary" onclick="reviewSupplierApplication('${esc(x.id)}','rejected')">Reject</button>` : '—')}</td>
+        </tr>`).join('')}
+      </table></div>`
+    : '<p class="muted">No applications received.</p>';
+}
+async function reviewSellerApplication(applicationId, decision){
+  if(!currentUser || currentProfile?.account_role !== 'admin')
+    return msg('adminApplicationsMsg','Administrator sign-in required.', true);
+  if(!confirm(`Are you sure you want to ${decision === 'approved' ? 'approve' : 'reject'} this seller application?`)) return;
+  const { data, error } = await db.rpc('review_seller_application', {
+    p_application_id: applicationId,
+    p_decision: decision,
+    p_admin_note: decision === 'approved' ? 'Approved by VELORA administrator' : 'Rejected by VELORA administrator'
+  });
+  if(error) return msg('adminApplicationsMsg','Could not ' + decision + ': ' + error.message, true);
+  msg('adminApplicationsMsg', data || ('Application ' + decision + '.'));
+  await loadAdminApplications();
+}
+
+async function reviewSupplierApplication(applicationId, decision){
+  if(!currentUser || currentProfile?.account_role !== 'admin') return msg('adminApplicationsMsg','Administrator sign-in required.',true);
+  if(!confirm(`Are you sure you want to ${decision} this supplier application?`)) return;
+  const {data,error}=await db.rpc('review_supplier_application',{p_application_id:applicationId,p_decision:decision,p_admin_note:`${decision} by VELORA administrator`});
+  if(error) return msg('adminApplicationsMsg','Supplier review failed: '+error.message,true);
+  msg('adminApplicationsMsg',data||`Supplier application ${decision}.`);
+  await loadAdminApplications();
+}
+
+async function updateOrderStatus(orderId){
+  if(!currentUser || currentProfile?.account_role !== 'admin') return msg('adminOrdersMsg','Administrator sign-in required.',true);
+  const select=document.getElementById('orderStatus_'+orderId);
+  if(!select) return;
+  const status=select.value;
+  if(!confirm(`Update order status to ${status}?`)) return;
+  const {data,error}=await db.rpc('admin_update_order_status',{p_order_id:orderId,p_status:status});
+  if(error) return msg('adminOrdersMsg','Order update failed: '+error.message,true);
+  msg('adminOrdersMsg',data||'Order status updated.');
+  await Promise.all([loadAdminOrders(),loadAdminOverview()]);
+}
+
+function adminGo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+async function adminRefreshAll(){
+  if(!currentProfile || currentProfile.account_role!=='admin') return;
+  msg('adminOverviewMsg','Refreshing administrator data…');
+  await Promise.all([loadAdminOverview(),loadAdminUsers(),loadAdminStaff(),loadAdminFinance(),loadAdminApplications(),loadAdminProducts(),loadAdminOrders()]);
+  msg('adminOverviewMsg','Administrator data refreshed.');
+}
+async function loadAdminOverview(){
+  const el=document.getElementById('adminKpis');
+  const [orders,profiles,products,sellers]=await Promise.all([
+    db.from('customer_orders').select('id,total_amount,status,created_at').order('created_at',{ascending:false}).limit(500),
+    db.from('profiles').select('id,account_role'),
+    db.from('products').select('id,status'),
+    db.from('profiles').select('id').eq('account_role','seller')
+  ]);
+  const errors=[orders.error,profiles.error,products.error,sellers.error].filter(Boolean);
+  if(errors.length){ el.innerHTML=`<p class="muted">Some overview figures could not load: ${esc(errors.map(x=>x.message).join(' · '))}</p>`; }
+  const os=orders.data||[], ps=profiles.data||[], pr=products.data||[];
+  const total=os.reduce((n,x)=>n+Number(x.total_amount||0),0);
+  const pending=os.filter(x=>x.status==='pending').length;
+  const customers=ps.filter(x=>x.account_role==='customer').length;
+  el.innerHTML=[
+    [''+os.length,'Orders loaded'],[String(customers),'Customer accounts'],[String(pr.length),'Products'],[String(sellers.data?.length||0),'Seller accounts'],[money(total),'Recorded order value'],[String(pending),'Pending orders']
+  ].map(([v,l])=>`<div class="kpi"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+  document.getElementById('adminRecentOrders').innerHTML=os.length?`<div class="admin-table-wrap"><table><tr><th>Reference</th><th>Customer</th><th>Total</th><th>Status</th><th>Created</th></tr>${os.slice(0,8).map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}…</td><td>${esc(o.customer_name||'Customer')}</td><td>${money(o.total_amount)}</td><td>${badge(o.status)}</td><td>${new Date(o.created_at).toLocaleString()}</td></tr>`).join('')}</table></div>`:'<p class="muted">No orders recorded yet.</p>';
+  document.getElementById('adminManagementSummary').innerHTML=[['Pending products',pr.filter(x=>x.status==='pending_review').length],['Active products',pr.filter(x=>x.status==='active').length],['Staff accounts',ps.filter(x=>x.account_role==='staff').length],['Customer accounts',customers]].map(([l,v])=>`<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`).join('');
+}
+async function loadAdminUsers(){
+  const el=document.getElementById('adminUsers');
+  const {data,error}=await db.from('profiles').select('id,full_name,phone,account_role,staff_role,created_at').order('created_at',{ascending:false}).limit(300);
+  if(error){el.textContent='Could not load account directory: '+error.message;return;}
+  adminUserRows=data||[]; renderAdminUsers(adminUserRows);
+}
+function renderAdminUsers(rows){
+  document.getElementById('adminUsers').innerHTML=rows.length?`<div class="admin-table-wrap"><table><tr><th>Name</th><th>Account role</th><th>Staff role</th><th>User ID</th><th>Created</th></tr>${rows.map(u=>`<tr><td>${esc(u.full_name||'—')}<br><span class="muted">${esc(u.phone||'')}</span></td><td>${badge(u.account_role||'customer')}</td><td>${esc(u.staff_role||'—')}</td><td><button class="secondary" onclick="copyStaffId('${esc(u.id)}')">Copy ID</button></td><td>${u.created_at?new Date(u.created_at).toLocaleDateString():'—'}</td></tr>`).join('')}</table></div>`:'<p class="muted">No accounts found.</p>';
+}
+function filterAdminUsers(){const q=document.getElementById('adminUserSearch').value.toLowerCase().trim();renderAdminUsers(adminUserRows.filter(u=>[u.full_name,u.phone,u.account_role,u.staff_role,u.id].some(v=>String(v||'').toLowerCase().includes(q))));}
+function copyStaffId(id){ if(navigator.clipboard?.writeText) navigator.clipboard.writeText(id).then(()=>msg('adminStaffMsg','User ID copied.')).catch(()=>{document.getElementById('staffUserId').value=id;}); else document.getElementById('staffUserId').value=id; }
+async function loadAdminStaff(){
+  const el=document.getElementById('adminStaffList');
+  const {data,error}=await db.from('profiles').select('id,full_name,phone,staff_role,created_at').eq('account_role','staff').order('created_at',{ascending:false});
+  if(error){el.textContent='Could not load staff: '+error.message;return;}
+  el.innerHTML=(data||[]).length?`<div class="admin-table-wrap"><table><tr><th>Staff member</th><th>Role</th><th>User ID</th></tr>${data.map(u=>`<tr><td>${esc(u.full_name||'—')}<br><span class="muted">${esc(u.phone||'')}</span></td><td>${esc(u.staff_role||'Unassigned')}</td><td><button class="secondary" onclick="copyStaffId('${esc(u.id)}')">Copy ID</button></td></tr>`).join('')}</table></div>`:'<p class="muted">No staff accounts assigned yet.</p>';
+}
+async function saveStaffAccess(){
+  if(!currentProfile||currentProfile.account_role!=='admin') return msg('adminStaffMsg','Administrator sign-in required.',true);
+  const userId=document.getElementById('staffUserId').value.trim();
+  const role=document.getElementById('staffRole').value;
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId)) return msg('adminStaffMsg','Enter a valid account UUID. Use Copy ID from the account directory.',true);
+  const {data,error}=await db.rpc('admin_set_staff_access',{p_user_id:userId,p_staff_role:role});
+  if(error) return msg('adminStaffMsg','Could not assign staff access: '+error.message,true);
+  msg('adminStaffMsg',data||'Staff access updated.');
+  await Promise.all([loadAdminStaff(),loadAdminUsers(),loadAdminOverview()]);
+}
+async function loadAdminFinance(){
+  const el=document.getElementById('adminFinanceTable');
+  const [summary,payouts]=await Promise.all([
+    db.from('seller_financial_summary').select('seller_id,total_sales,platform_commission,available_balance,pending_payouts'),
+    db.from('payout_requests').select('*').order('created_at',{ascending:false}).limit(100)
+  ]);
+  if(summary.error){el.textContent='Financial summary unavailable: '+summary.error.message;document.getElementById('adminFinanceKpis').innerHTML='';}
+  else {
+    const rows=summary.data||[];
+    const sum=k=>rows.reduce((n,r)=>n+Number(r[k]||0),0);
+    document.getElementById('adminFinanceKpis').innerHTML=[['Total sales',money(sum('total_sales'))],['Platform commission',money(sum('platform_commission'))],['Seller available balance',money(sum('available_balance'))],['Pending payouts',money(sum('pending_payouts'))]].map(([l,v])=>`<div class="kpi"><strong>${v}</strong><span>${l}</span></div>`).join('');
+    el.innerHTML=rows.length?`<div class="admin-table-wrap"><table><tr><th>Seller ID</th><th>Total sales</th><th>5% commission</th><th>Available balance</th><th>Pending payouts</th></tr>${rows.map(r=>`<tr><td>${esc(r.seller_id)}</td><td>${money(r.total_sales)}</td><td>${money(r.platform_commission)}</td><td>${money(r.available_balance)}</td><td>${money(r.pending_payouts)}</td></tr>`).join('')}</table></div>`:'<p class="muted">No seller financial records yet.</p>';
+  }
+  const pe=document.getElementById('adminPayouts');
+  if(payouts.error){pe.textContent='Payout requests could not be loaded: '+payouts.error.message;}
+  else {
+    const rows=payouts.data||[];
+    pe.innerHTML=rows.length?`<div class="admin-table-wrap"><table><tr>${Object.keys(rows[0]).filter(k=>!['id','seller_id'].includes(k)).slice(0,6).map(k=>`<th>${esc(k.replaceAll('_',' '))}</th>`).join('')}</tr>${rows.map(r=>`<tr>${Object.keys(rows[0]).filter(k=>!['id','seller_id'].includes(k)).slice(0,6).map(k=>`<td>${esc(r[k]??'—')}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="muted">No payout requests yet.</p>';
+  }
+}
+
+/* Admin products */
+async function loadAdminProducts(){
+  const { data, error } = await db.from('products')
+    .select('id,seller_id,name,category,price_zar,stock_quantity,status,admin_note,created_at,image_url')
+    .order('created_at',{ascending:false});
+  if(error){
+    document.getElementById('adminProducts').textContent = 'Could not load products: ' + error.message;
+    return;
+  }
+  document.getElementById('adminProducts').innerHTML = data.length
+    ? `<div style="overflow:auto"><table>
+        <tr><th>Product</th><th>Seller</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr>
+        ${data.map(p => `<tr>
+          <td>${esc(p.name)}</td>
+          <td style="font-size:11px">${esc(String(p.seller_id).slice(0,8))}…</td>
+          <td>${esc(p.category)}</td>
+          <td>${money(p.price_zar)}</td>
+          <td>${esc(p.stock_quantity)}</td>
+          <td>${badge(p.status)}</td>
+          <td>${p.status === 'pending_review'
+            ? `<button class="gold" onclick="reviewProduct('${esc(p.id)}','active')">Approve</button>
+               <button class="secondary" onclick="reviewProduct('${esc(p.id)}','rejected')">Reject</button>`
+            : '—'}</td>
+        </tr>`).join('')}
+      </table></div>`
+    : '<p class="muted">No products submitted yet.</p>';
+}
+async function reviewProduct(productId, decision){
+  if(!currentUser || currentProfile?.account_role !== 'admin')
+    return msg('adminProductsMsg','Administrator sign-in required.', true);
+  if(!confirm(`Are you sure you want to ${decision === 'active' ? 'approve' : 'reject'} this product?`)) return;
+  const { data, error } = await db.rpc('admin_review_product', {
+    p_product_id: productId,
+    p_decision: decision,
+    p_admin_note: decision === 'active' ? 'Approved by VELORA administrator' : 'Rejected by VELORA administrator'
+  });
+  if(error) return msg('adminProductsMsg','Could not update product: ' + error.message, true);
+  msg('adminProductsMsg', data || ('Product ' + decision + '.'));
+  await loadAdminProducts();
+  await loadStoreProducts();
+}
+
+/* Admin orders */
+async function loadAdminOrders(){
+  const { data, error } = await db.from('customer_orders')
+    .select('id,customer_name,customer_email,total_amount,status,created_at')
+    .order('created_at',{ascending:false})
+    .limit(100);
+  if(error){
+    document.getElementById('adminOrders').textContent = 'Could not load orders: ' + error.message;
+    return;
+  }
+  document.getElementById('adminOrders').innerHTML = (data||[]).length
+    ? `<div style="overflow:auto"><table>
+        <tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Update status</th><th>Date</th></tr>
+        ${(data||[]).map(o => `<tr>
+          <td style="font-size:11px">${esc(String(o.id).slice(0,8))}…</td>
+          <td>${esc(o.customer_name||'')}<br><span class="muted">${esc(o.customer_email||'')}</span></td>
+          <td>${money(o.total_amount)}</td>
+          <td>${badge(o.status)}</td>
+          <td><select id="orderStatus_${esc(o.id)}">${['pending','confirmed','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="gold" onclick="updateOrderStatus('${esc(o.id)}')">Save</button></td>
+          <td class="muted">${new Date(o.created_at).toLocaleString()}</td>
+        </tr>`).join('')}
+      </table></div>`
+    : '<p class="muted">No orders yet.</p>';
+}
+
+/* Customer orders */
+async function loadCustomerOrders(){
+  if(!currentUser) return;
+  const el = document.getElementById('customerOrders');
+  const { data, error } = await db.from('customer_orders')
+    .select('id,total_amount,status,created_at,customer_name')
+    .eq('customer_id', currentUser.id)
+    .order('created_at',{ascending:false});
+  if(error){
+    el.textContent = 'Could not load orders: ' + error.message;
+    return;
+  }
+  if(!(data||[]).length){
+    el.innerHTML = '<p class="muted">You have no orders yet.</p>';
+    return;
+  }
+  el.innerHTML = `<table>
+    <tr><th>Reference</th><th>Total</th><th>Status</th><th>Date</th></tr>
+    ${data.map(o => `<tr>
+      <td style="font-size:11px">${esc(String(o.id).slice(0,8))}…</td>
+      <td>${money(o.total_amount)}</td>
+      <td>${badge(o.status)}</td>
+      <td class="muted">${new Date(o.created_at).toLocaleString()}</td>
+    </tr>`).join('')}
+  </table>`;
+}
+
+/* Seller products */
+async function addProduct(){
+  const name = document.getElementById('productName').value.trim();
+  const category = document.getElementById('productCategory').value;
+  const price_zar = Number(document.getElementById('productPrice').value);
+  const stock_quantity = Number(document.getElementById('productStock').value);
+  const description = document.getElementById('productDesc').value.trim();
+  const image_url = document.getElementById('productImage').value.trim() || null;
+  if(!name || price_zar <= 0 || stock_quantity < 0)
+    return msg('productMsg','Enter a product name, valid price and stock quantity.', true);
+  const { error } = await db.from('products').insert({
+    seller_id: currentUser.id,
+    name, category, price_zar, stock_quantity,
+    description, image_url, status: 'pending_review'
+  });
+  if(error) return msg('productMsg', error.message, true);
+  msg('productMsg','Product submitted for review. It is not live yet.');
+  document.getElementById('productName').value = '';
+  document.getElementById('productPrice').value = '';
+  document.getElementById('productStock').value = '0';
+  document.getElementById('productDesc').value = '';
+  document.getElementById('productImage').value = '';
+  await loadProducts();
+}
+async function loadProducts(){
+  const { data, error } = await db.from('products')
+    .select('name,category,price_zar,stock_quantity,status,image_url')
+    .eq('seller_id', currentUser.id)
+    .order('created_at',{ascending:false});
+  if(error){
+    document.getElementById('myProducts').textContent = error.message;
+    return;
+  }
+  document.getElementById('myProducts').innerHTML = data.length
+    ? `<h3>Your products</h3><table>
+        <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr>
+        ${data.map(p => `<tr>
+          <td>${esc(p.name)}</td>
+          <td>${esc(p.category)}</td>
+          <td>${money(p.price_zar)}</td>
+          <td>${p.stock_quantity}</td>
+          <td>${badge(p.status)}</td>
+        </tr>`).join('')}
+      </table>`
+    : '<p class="muted">No products submitted yet.</p>';
+}
+
+/* Seller orders */
+async function loadSellerOrders(){
+  const el = document.getElementById('sellerOrders');
+  // seller_orders for this seller, with items
+  const { data: sellerOrders, error } = await db.from('seller_orders')
+    .select('id,customer_order_id,subtotal,commission_amount,seller_earnings,status,created_at')
+    .eq('seller_id', currentUser.id)
+    .order('created_at',{ascending:false})
+    .limit(50);
+  if(error){
+    el.textContent = 'Could not load seller orders: ' + error.message;
+    return;
+  }
+  if(!(sellerOrders||[]).length){
+    el.innerHTML = '<p class="muted">No orders containing your products yet.</p>';
+    return;
+  }
+  // Load items for these seller orders
+  const soIds = sellerOrders.map(s => s.id);
+  const { data: items } = await db.from('order_items')
+    .select('seller_order_id,product_name,quantity,unit_price,line_total')
+    .in('seller_order_id', soIds);
+  const bySo = {};
+  (items||[]).forEach(i => {
+    (bySo[i.seller_order_id] = bySo[i.seller_order_id] || []).push(i);
+  });
+  el.innerHTML = `<table>
+    <tr><th>Order</th><th>Items</th><th>Subtotal</th><th>Commission</th><th>Your earnings</th><th>Status</th><th>Date</th></tr>
+    ${sellerOrders.map(s => {
+      const lines = (bySo[s.id]||[]).map(i => `${esc(i.product_name)} × ${i.quantity}`).join('<br>') || '—';
+      return `<tr>
+        <td style="font-size:11px">${esc(String(s.customer_order_id).slice(0,8))}…</td>
+        <td>${lines}</td>
+        <td>${money(s.subtotal)}</td>
+        <td>${money(s.commission_amount)}</td>
+        <td>${money(s.seller_earnings)}</td>
+        <td>${badge(s.status)}</td>
+        <td class="muted">${new Date(s.created_at).toLocaleString()}</td>
+      </tr>`;
+    }).join('')}
+  </table>`;
+}
+
+async function loadStaffWorkspace(){
+  const role=currentProfile?.staff_role||'unassigned';
+  const labels={catalogue_manager:'Catalogue manager',order_manager:'Order manager',support_agent:'Customer support agent',finance_viewer:'Finance viewer'};
+  document.getElementById('staffWelcome').textContent=`Signed in as ${currentProfile.full_name||currentUser.email} · ${labels[role]||role}. Your access is restricted to this assigned role.`;
+  const el=document.getElementById('staffWorkspaceContent');
+  if(role==='catalogue_manager'){
+    const {data,error}=await db.from('products').select('name,category,price_zar,stock_quantity,status,created_at').order('created_at',{ascending:false}).limit(100);
+    if(error){el.textContent='Catalogue access could not be loaded: '+error.message;return;}
+    el.innerHTML=`<h3>Catalogue review queue (read-only)</h3>${(data||[]).length?`<div class="admin-table-wrap"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr>${data.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price_zar)}</td><td>${esc(p.stock_quantity)}</td><td>${badge(p.status)}</td></tr>`).join('')}</table></div>`:'<p class="muted">No products found.</p>'}`;
+  } else if(role==='order_manager'||role==='support_agent'){
+    const {data,error}=await db.from('customer_orders').select('id,customer_name,customer_email,total_amount,status,created_at').order('created_at',{ascending:false}).limit(100);
+    if(error){el.textContent='Order access could not be loaded: '+error.message;return;}
+    el.innerHTML=`<h3>Order work queue (read-only)</h3>${(data||[]).length?`<div class="admin-table-wrap"><table><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr>${data.map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}…</td><td>${esc(o.customer_name||'')}<br><span class="muted">${esc(o.customer_email||'')}</span></td><td>${money(o.total_amount)}</td><td>${badge(o.status)}</td><td>${new Date(o.created_at).toLocaleString()}</td></tr>`).join('')}</table></div>`:'<p class="muted">No orders found.</p>'}<p class="muted">Order changes and refunds remain administrator-controlled in this release.</p>`;
+  } else if(role==='finance_viewer'){
+    el.innerHTML='<p class="muted">Finance-viewer access is reserved. A separate least-privilege finance reporting policy must be installed and tested before financial data is exposed to staff. Administrators can access the Finance overview.</p>';
+  } else {
+    el.textContent='Your account is marked as staff but has no recognized staff role. Please contact an administrator.';
+  }
+}
+
+async function loadSellerFinance(){
+  const el=document.getElementById('sellerFinance');
+  const {data,error}=await db.from('seller_financial_summary').select('seller_id,total_sales,platform_commission,available_balance,pending_payouts').eq('seller_id',currentUser.id).maybeSingle();
+  if(error){el.textContent='Could not load financial summary: '+error.message;return;}
+  if(!data){el.textContent='No financial activity recorded yet.';return;}
+  el.innerHTML=`<div class="grid"><div class="kpi"><strong>${money(data.total_sales)}</strong><span>Total sales</span></div><div class="kpi"><strong>${money(data.platform_commission)}</strong><span>VELORA commission (5%)</span></div><div class="kpi"><strong>${money(data.available_balance)}</strong><span>Available balance</span></div><div class="kpi"><strong>${money(data.pending_payouts)}</strong><span>Pending payouts</span></div></div>`;
+}
+async function requestSellerPayout(){
+  if(!currentUser||currentProfile?.account_role!=='seller') return msg('payoutMsg','Seller sign-in required.',true);
+  const amount=Number(document.getElementById('payoutAmount').value);
+  const reference=document.getElementById('payoutReference').value.trim();
+  if(!Number.isFinite(amount)||amount<=0) return msg('payoutMsg','Enter a valid payout amount.',true);
+  const {data,error}=await db.rpc('request_seller_payout',{p_amount:amount,p_reference:reference||null});
+  if(error) return msg('payoutMsg','Payout request failed: '+error.message,true);
+  msg('payoutMsg',data||'Payout request submitted.');
+  await loadSellerFinance();
+}
+
+/* Boot */
+async function loadSupabaseLibrary(){
+  const urls = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2'
+  ];
+  for(const url of urls){
+    try {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Could not load ' + url));
+        setTimeout(() => reject(new Error('Timed out loading ' + url)), 10000);
+        document.head.appendChild(s);
+      });
+      if(window.supabase?.createClient) return true;
+    } catch(e){ console.warn('VELORA library load:', e.message); }
+  }
+  throw new Error('The Supabase JavaScript library could not load. Check internet access and try again.');
+}
+
+async function bootVelora(){
+  const status = document.getElementById('storeStatus');
+  status.textContent = 'Starting VELORA connection…';
+  try {
+    await loadSupabaseLibrary();
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    db.auth.onAuthStateChange((_event, session) => {
+      if(session?.user) setTimeout(loadApp, 0);
+    });
+    await loadStoreProducts();
+    try {
+      const { data: { session } } = await db.auth.getSession();
+      if(session) await loadApp();
+    } catch(e){ console.error('Session check:', e); }
+  } catch(e){
+    status.textContent = 'VELORA connection setup stopped: ' + (e?.message || String(e));
+    status.classList.add('error');
+    console.error(e);
+  }
+}
+bootVelora();
+</script>
+</body>
+</html>
